@@ -5,5 +5,19 @@
       "Bash(git:*)",
       "Bash(curl --version)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"/c/Users/fsuterio/Documents/Claude_Teste/auto_push.sh\"",
+            "timeout": 30,
+            "statusMessage": "Enviando alterações para o GitHub..."
+          }
+        ]
+      }
+    ]
   }
 }

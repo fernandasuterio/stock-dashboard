@@ -22,3 +22,29 @@ O projeto é um dashboard Streamlit em `stock_dashboard/` com três módulos:
 - **`app.py`** — entrypoint Streamlit: sidebar com filtros de período e seleção de ações, cards de resumo, três tabs de gráficos comparativos e um candlestick individual por ticker.
 
 O fluxo de dados é unidirecional: `app.py` chama `data.py` para buscar dados, depois passa os DataFrames para `charts.py` para renderização.
+
+## Integração com GitHub
+
+O projeto está sincronizado com um repositório GitHub via auto-push automático.
+
+### Repositório GitHub
+https://github.com/fernandasuterio/stock-dashboard
+
+### Configuração do remote (já configurado)
+```bash
+# Remote já configurado em: https://github.com/fernandasuterio/stock-dashboard.git
+git remote -v  # para verificar
+```
+
+### Auto-push automático
+O arquivo `auto_push.sh` é executado automaticamente ao final de cada sessão do Claude Code (via hook `Stop` em `.claude/settings.local.json`). Ele:
+1. Verifica se há mudanças no projeto
+2. Faz `git add -A` e `git commit` com timestamp
+3. Faz `git push` para o repositório remoto
+
+### Push manual
+```bash
+bash auto_push.sh
+# ou
+git add -A && git commit -m "mensagem" && git push
+```
